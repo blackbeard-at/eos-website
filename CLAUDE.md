@@ -87,3 +87,19 @@ npm run dev      # lokaler Dev-Server
 npm run build    # Production-Build nach dist/
 npx wrangler deploy
 ```
+
+## Alte Seite als statische Kopie (seit 11.12.2026)
+- Ordner `alte-seite/`: die bisherige WordPress-Seite von www.eos-hilfen.net
+  (Theme Uncode, Stand 11.12.2026) 1:1 gespiegelt, eigene Domain-Adressen
+  auf wurzelrelative Pfade umgeschrieben. Zweck: Domain kann von der Telekom
+  zu Cloudflare umziehen, ohne dass sich die Seite ändert
+- Eigener Worker `eos-alte-seite` (Deploy aus `alte-seite/` per
+  `npx wrangler deploy`), Test: https://eos-alte-seite.holy-silence-8003.workers.dev
+  (`noindex` nur für diese Adresse, in `public/_headers`); lokal
+  Launch-Konfiguration `eos-alte-seite` (Port 8790)
+- Entfernt: Vorlade-Skript von Breeze (lief ohne Domain in einen Fehler).
+  Ohne Server funktionieren nicht: Speichern im Formular „Datenschutz-
+  Einstellungen“ (admin-post.php), WordPress-Suche/Kommentare. Cookie-Banner
+  (Complianz) und Google-Maps-Karten laufen wie bisher
+- Nach dem Domain-Umzug: eos-hilfen.net und www als Custom Domain an
+  `eos-alte-seite`; beim Livegang des Entwurfs F an `eos-website` umhängen

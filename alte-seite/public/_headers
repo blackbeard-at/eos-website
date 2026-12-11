@@ -1,0 +1,4 @@
+# Testadresse nicht in Suchmaschinen (doppelter Inhalt zu eos-hilfen.net).
+# Gilt nur für workers.dev, nicht für die eigene Domain.
+https://eos-alte-seite.holy-silence-8003.workers.dev/*
+  X-Robots-Tag: noindex

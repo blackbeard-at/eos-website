@@ -1,0 +1,14 @@
+// Alte EOS-Website (WordPress von www.eos-hilfen.net, Stand 11.12.2026) als
+// statische Kopie, damit die Domain von der Telekom zu Cloudflare umziehen
+// kann, ohne dass sich die Seite ändert. Eigener Worker, unabhängig vom
+// neuen Astro-Entwurf „eos-website“. Deploy aus diesem Ordner:
+// npx wrangler deploy
+{
+  "name": "eos-alte-seite",
+  "compatibility_date": "2026-12-11",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  }
+}
