@@ -101,5 +101,24 @@ npx wrangler deploy
   Ohne Server funktionieren nicht: Speichern im Formular „Datenschutz-
   Einstellungen“ (admin-post.php), WordPress-Suche/Kommentare. Cookie-Banner
   (Complianz) und Google-Maps-Karten laufen wie bisher
-- Nach dem Domain-Umzug: eos-hilfen.net und www als Custom Domain an
-  `eos-alte-seite`; beim Livegang des Entwurfs F an `eos-website` umhängen
+- Beim Livegang des Entwurfs F die Domains von `eos-alte-seite` an
+  `eos-website` umhängen (Routen in `alte-seite/wrangler.jsonc`)
+
+## Cloudflare-Zone eos-hilfen.net (angelegt 11.12.2026)
+- Im selben Konto wie IEV, Nameserver cory/sandra.ns.cloudflare.com, Status
+  „pending“ bis zur Umstellung. Telekom erlaubt keine fremden Nameserver:
+  erst Umzug zu DomainFactory (Cloudflare-Nameserver gleich in der
+  Bestellung eintragen). VORHER DNSSEC bei der Telekom abschalten (DS-Eintrag
+  vorhanden) und mind. 24 Stunden warten
+- DNS: Mail-Einträge 1:1 von der Telekom übernommen (MX Microsoft 365, SPF,
+  MS=ms85025279, TXT egp2ril1g6vncc2jhljh4kkopo — Herkunft unbekannt, bleibt),
+  autodiscover „DNS only“. Alte A-Einträge (92.205.175.195) gelöscht;
+  eos-hilfen.net und www hängen als Custom Domain an `eos-alte-seite`.
+  Cloudflare Email Routing NICHT aktivieren; DKIM/DMARC fehlen noch
+- Redirect Rule „ohne www auf www“ (301, Pfad und Query bleiben) — www ist
+  wie bisher die Hauptadresse der alten Seite
+- Always Use HTTPS an, TLS ab 1.2, SSL „Full“, KI-Training-Crawler gesperrt
+  (Suche und KI-Suche erlaubt, wie IEV)
+- Nach der Aktivierung nachholen (vorher im Dashboard gesperrt): Bot Fight
+  Mode an, „JavaScript detections“ aus; DNSSEC in Cloudflare einschalten und
+  DS-Eintrag bei DomainFactory eintragen
