@@ -7,8 +7,7 @@
   "name": "eos-alte-seite",
   "compatibility_date": "2026-12-11",
   "workers_dev": true,
-  // Seit 11.12.2026: Zone eos-hilfen.net im Cloudflare-Konto (noch „pending“,
-  // bis die Nameserver nach dem Umzug von der Telekom umgestellt sind).
+  // Zone eos-hilfen.net im Cloudflare-Konto, aktiv seit 18.12.2026.
   // Ohne www leitet per Redirect Rule (301) auf www weiter, wie bisher.
   "routes": [
     { "pattern": "www.eos-hilfen.net", "custom_domain": true },

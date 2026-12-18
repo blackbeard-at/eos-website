@@ -105,11 +105,11 @@ npx wrangler deploy
   `eos-website` umhängen (Routen in `alte-seite/wrangler.jsonc`)
 
 ## Cloudflare-Zone eos-hilfen.net (angelegt 11.12.2026)
-- Im selben Konto wie IEV, Nameserver cory/sandra.ns.cloudflare.com, Status
-  „pending“ bis zur Umstellung. Telekom erlaubt keine fremden Nameserver:
-  erst Umzug zu DomainFactory (Cloudflare-Nameserver gleich in der
-  Bestellung eintragen). VORHER DNSSEC bei der Telekom abschalten (DS-Eintrag
-  vorhanden) und mind. 24 Stunden warten
+- **AKTIV seit 18.12.2026**: Domain bei DomainFactory (Registrar Mesh Digital),
+  Nameserver cory/sandra.ns.cloudflare.com, Zone im selben Konto wie IEV.
+  Website läuft über Cloudflare. Telekom beantwortet DNS-Anfragen zur .net nicht
+  mehr. eos-hilfen.de liegt noch bei der Telekom (Paket nicht kündigen, bevor
+  sie umgezogen ist; dort vorher DNSSEC abschalten)
 - DNS: Mail-Einträge 1:1 von der Telekom übernommen (MX Microsoft 365, SPF,
   MS=ms85025279, TXT egp2ril1g6vncc2jhljh4kkopo — Herkunft unbekannt, bleibt),
   autodiscover „DNS only“. Alte A-Einträge (92.205.175.195) gelöscht;
@@ -119,6 +119,8 @@ npx wrangler deploy
   wie bisher die Hauptadresse der alten Seite
 - Always Use HTTPS an, TLS ab 1.2, SSL „Full“, KI-Training-Crawler gesperrt
   (Suche und KI-Suche erlaubt, wie IEV)
-- Nach der Aktivierung nachholen (vorher im Dashboard gesperrt): Bot Fight
-  Mode an, „JavaScript detections“ aus; DNSSEC in Cloudflare einschalten und
-  DS-Eintrag bei DomainFactory eintragen
+- Bot Fight Mode an (18.12.2026). „JavaScript detections“ ist im Free-Tarif
+  daran gekoppelt und nicht einzeln abschaltbar
+- DNSSEC in Cloudflare eingeschaltet (18.12.2026), wartet auf den DS-Eintrag
+  bei DomainFactory: Key Tag 2371, Algorithmus 13, Digest-Typ 2, Digest
+  06ACBB26A4C707068FC4C51BAB03B120A29B71518F1AA04132CDBE9AFA08CD48
